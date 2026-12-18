@@ -1,0 +1,26 @@
+# systemd 服务单元（迁移到服务器后使用）
+# 1) 将项目放到 /opt/meeting-board
+# 2) sudo cp meeting.service /etc/systemd/system/
+# 3) sudo systemctl daemon-reload && sudo systemctl enable --now meeting
+# 4) 常用: systemctl status meeting / restart / stop | journalctl -u meeting -f
+[Unit]
+Description=软件中心一周工作会议安排系统 (Meeting Board)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/meeting-board
+Environment=MEETING_HOST=0.0.0.0
+Environment=MEETING_PORT=8647
+Environment=MEETING_DATA_DIR=/opt/meeting-board/data
+# 管理员密码由 scripts/install.sh 注入 EnvironmentFile=.../\.env（--admin-pass），
+# 不在单元内硬编码默认密码。手动部署时请自行设置 ADMIN_PASSWORD 环境变量。
+Environment=ADMIN_USERNAME=admin
+ExecStart=/opt/meeting-board/.venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8647
+Restart=always
+RestartSec=3
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target

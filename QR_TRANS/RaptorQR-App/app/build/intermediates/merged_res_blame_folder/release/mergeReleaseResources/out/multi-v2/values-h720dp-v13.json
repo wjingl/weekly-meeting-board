@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.raptorqr.app-mergeReleaseResources-22:/values-h720dp-v13/values-h720dp-v13.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\wjl\\.gradle\\caches\\8.14.2\\transforms\\f71d824ad8129f1e4bb9ecf62fd71211\\transformed\\appcompat-1.7.0\\res\\values-h720dp-v13\\values-h720dp-v13.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "66",
+                        "endOffsets": "117"
+                    }
+                }
+            ]
+        }
+    ]
+}

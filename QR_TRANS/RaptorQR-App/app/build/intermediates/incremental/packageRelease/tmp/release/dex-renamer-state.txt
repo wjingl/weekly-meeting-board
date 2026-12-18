@@ -1,0 +1,4 @@
+#Mon Aug 10 10:39:18 CST 2026
+base.0=C\:\\Users\\wjl\\Desktop\\QR_TRANS\\RaptorQR-App\\app\\build\\intermediates\\dex\\release\\mergeDexRelease\\classes.dex
+path.0=classes.dex
+renamed.0=classes.dex

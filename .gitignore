@@ -1,0 +1,21 @@
+# 运行时数据（数据库、密钥、日志、备份）
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 系统 / 编辑器
+.DS_Store
+*.log
+nohup.out
+
+# 构建产物 / 缓存
+dist/
+tools/cache/

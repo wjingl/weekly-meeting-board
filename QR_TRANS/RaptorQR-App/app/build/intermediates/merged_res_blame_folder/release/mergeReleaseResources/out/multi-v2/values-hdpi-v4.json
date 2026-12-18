@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.raptorqr.app-mergeReleaseResources-22:/values-hdpi-v4/values-hdpi-v4.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\wjl\\.gradle\\caches\\8.14.2\\transforms\\f71d824ad8129f1e4bb9ecf62fd71211\\transformed\\appcompat-1.7.0\\res\\values-hdpi-v4\\values-hdpi-v4.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "6",
+                        "endColumns": "13",
+                        "endOffsets": "327"
+                    }
+                }
+            ]
+        }
+    ]
+}

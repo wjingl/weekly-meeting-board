@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title data-copy="home.document_title">软件中心 · 一周工作会议安排</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='4' width='18' height='18' rx='3' fill='%232563eb'/%3E%3Crect x='7' y='2' width='2.5' height='5' fill='%230b2447'/%3E%3Crect x='14.5' y='2' width='2.5' height='5' fill='%230b2447'/%3E%3Cpath d='M3 10h18' stroke='%23fff' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='15' r='1.6' fill='%23fbbf24'/%3E%3Ccircle cx='14' cy='15' r='1.6' fill='%23fbbf24'/%3E%3C/svg%3E">
+  <script>
+    /* 首屏即应用主题，避免闪烁 */
+    (function () { try { document.documentElement.setAttribute('data-theme', localStorage.getItem('mtheme') || 'light'); } catch (e) {} })();
+  </script>
+  <link rel="preload" href="/static/css/style.css?v=18" as="style">
+  <script type="module" src="/static/js/copy.js?v=2"></script>
+  <link rel="stylesheet" href="/static/css/style.css?v=18">
+  <script type="module" src="/static/js/app.js?v=18"></script>
+  <script type="module" src="/static/js/transfer.js?v=11"></script>
+</head>
+<body>
+
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="btn ghost sm" id="btn-today" style="display:none">回到本周</button>
+      <button class="btn ghost sm icon" id="btn-prev" title="上一周" aria-label="上一周"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <span id="week-range" style="font-size:14px;font-weight:600;letter-spacing:.3px;min-width:150px;text-align:center">—</span>
+      <button class="btn ghost sm icon" id="btn-next" title="下一周" aria-label="下一周"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      <a class="btn ghost sm" href="/stats">统计</a>
+      <button class="btn ghost sm" id="btn-refresh" title="刷新页面（强制刷新）"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
+      <button class="btn ghost sm" id="btn-pure" title="纯净模式（无色块）">纯净</button>
+      <button class="btn ghost sm" id="btn-revisions" title="修订记录">修订</button>
+      <button class="btn ghost sm" id="btn-pdf-view" style="display:none" title="全屏查看纸质汇表 PDF（横屏·可捏合缩放）">🔍 全屏查看</button>
+      <button class="btn ghost sm" id="btn-transfer" title="二维码跨网同步当周数据" style="display:none">传输</button>
+      <button class="btn primary sm" id="btn-edit" style="display:none" title="登录后编辑本周">编辑本周</button>
+      <button class="btn ghost sm icon" id="btn-theme" title="切换深色/浅色模式" aria-label="切换主题"></button>
+      <button class="btn ghost sm" id="btn-copy-settings" style="display:none">文案设置</button>
+      <button class="btn ghost sm" id="btn-login">登录</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 页头（标题移入页面，头像放大） -->
+    <div class="page-head">
+      <div class="avatar" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <h1 class="page-title" data-copy="home.page_title">软件中心 · 一周工作会议安排</h1>
+      <div class="page-subdate" id="page-date"></div>
+    </div>
+
+    <!-- 今日安排（由下方整周表自动同步） -->
+    <div class="card today-card" id="today-card">
+      <div class="skeleton" style="height:70px"></div>
+    </div>
+
+    <!-- 周信息条 -->
+    <div class="card week-meta" id="meta-info">
+      <div class="skeleton" style="width:60%;height:20px"></div>
+    </div>
+
+    <!-- 周表格 -->
+    <div class="card" style="overflow:hidden">
+      <div class="table-scroll">
+        <table class="week-table" id="week-table">
+          <thead>
+            <tr>
+              <th data-copy="home.date_label">日期</th>
+              <th style="color:var(--accent-am)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="period-ic"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="7" y2="7"/><line x1="17" y1="17" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="7" y2="17"/><line x1="17" y1="7" x2="19.1" y2="4.9"/></svg>
+                <span data-copy="home.period_am">上午</span>
+              </th>
+              <th style="color:var(--accent-pm)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="period-ic"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span data-copy="home.period_pm">下午</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <tr><td colspan="3"><div class="skeleton" style="height:64px"></div></td></tr>
+            <tr><td colspan="3"><div class="skeleton" style="height:64px"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 不定期会议（无固定日期/时间，按周归属） -->
+    <div class="card flex-card" id="flex-card">
+      <div class="nc-head">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <span data-copy="home.flex_title">不定期会议（未定日期）</span>
+        <span class="flex-tip" data-copy="home.flex_hint">无固定日期/时间的会议</span>
+      </div>
+      <div id="flex-area">
+        <div class="skeleton" style="height:34px"></div>
+      </div>
+    </div>
+
+    <!-- 备注 / 制表人 -->
+    <div class="card note-card">
+      <div class="nc-head">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span data-copy="home.note_title">本周备注</span>
+      </div>
+      <div id="note-area">
+        <div class="skeleton" style="height:34px"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <a class="btn sm" id="btn-export-json" download>导出 JSON</a>
+        <a class="btn sm" id="btn-export-csv" download>导出 CSV</a>
+        <button class="btn sm" id="btn-export-pdf">🖨 纸质汇表 PDF</button>
+        <button class="btn sm" id="btn-import-csv" style="display:none" title="按导出 CSV 格式填表后导回">导入 CSV</button>
+        <button class="btn sm" id="btn-import-json" style="display:none" title="按导出 JSON 格式导回整周数据">导入 JSON</button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div data-copy="home.footer_main">软件中心一周工作会议安排系统 · 局域网内服务 · 数据每 30 秒自动同步</div>
+      <div><span data-copy="home.footer_stats">统计页</span>：<a href="/stats">/stats</a></div>
+    </footer>
+  </main>
+
+  <!-- 全屏 PDF 查看器（图片查看器式：黑底全屏 + 始终横向展示，不依赖屏幕旋转/陀螺仪） -->
+  <div class="pdf-overlay" id="pdf-viewer" hidden>
+    <div class="pdf-toolbar">
+      <span class="pdf-title" id="pdf-title" data-copy="home.pdf_view_title">纸质汇表 · 全屏查看</span>
+      <span class="pdf-hint" data-copy="home.pdf_view_hint">始终横向展示 · 双指捏合缩放</span>
+      <button class="btn sm" id="pdf-close">✕ 关闭</button>
+    </div>
+    <div class="pdf-stage">
+      <iframe id="pdf-frame" data-copy-attr="title=home.pdf_frame_title" title="纸质汇表 PDF 全屏查看"></iframe>
+    </div>
+  </div>
+
+</body>
+</html>

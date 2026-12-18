@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 简化的 QR 风格图标：三个定位角 + 随机模块点 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 定位角 1 -->
+    <path android:fillColor="#58A6FF"
+        android:pathData="M18,18 h16 v16 h-16 z M22,22 h8 v8 h-8 z" />
+    <path android:fillColor="#58A6FF"
+        android:pathData="M24,24 h4 v4 h-4 z" />
+    <!-- 定位角 2 -->
+    <path android:fillColor="#58A6FF"
+        android:pathData="M74,18 h16 v16 h-16 z M78,22 h8 v8 h-8 z" />
+    <path android:fillColor="#58A6FF"
+        android:pathData="M80,24 h4 v4 h-4 z" />
+    <!-- 定位角 3 -->
+    <path android:fillColor="#58A6FF"
+        android:pathData="M18,74 h16 v16 h-16 z M22,78 h8 v8 h-8 z" />
+    <path android:fillColor="#58A6FF"
+        android:pathData="M24,80 h4 v4 h-4 z" />
+
+    <!-- 模块点（随机排布） -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M44,20 h4 v4 h-4 z M54,20 h4 v4 h-4 z M64,20 h4 v4 h-4 z M44,30 h4 v4 h-4 z M54,30 h4 v4 h-4 z M64,30 h4 v4 h-4 z M44,40 h4 v4 h-4 z M54,40 h4 v4 h-4 z M64,40 h4 v4 h-4 z M44,50 h4 v4 h-4 z M54,50 h4 v4 h-4 z M64,50 h4 v4 h-4 z M44,60 h4 v4 h-4 z M54,60 h4 v4 h-4 z M64,60 h4 v4 h-4 z M44,70 h4 v4 h-4 z M54,70 h4 v4 h-4 z M64,70 h4 v4 h-4 z M54,80 h4 v4 h-4 z M64,80 h4 v4 h-4 z M64,90 h4 v4 h-4 z" />
+</vector>
